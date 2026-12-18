@@ -66,40 +66,162 @@
         h1 { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
         h3 { font-size: 1rem; color: var(--text-light); font-weight: 400; margin-bottom: 2rem; }
 
-        /* --- Tab Navigation --- */
-        .tab-nav {
+        /* --- Publication filters --- */
+        .tab-nav:not([hidden]) {
             display: flex;
-            gap: 20px;
-            margin-top: 3rem;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid var(--accent-bg);
+            gap: clamp(8px, 1.1vw, 14px);
+            margin: 2rem 0;
         }
         .tab-btn {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            font-weight: 600;
-            font-family: inherit;
-            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7em;
+            min-width: 9em;
+            padding: 0.7em 1.15em;
+            border: 1px solid #d7e0eb;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(25, 55, 95, 0.04);
+            font: 600 clamp(0.95rem, 1.4vw, 1.1rem)/1.25 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #33455c;
+            text-align: left;
             cursor: pointer;
-            padding: 0 10px 10px 10px;
-            margin-bottom: -2px; /* Overlap the bottom border */
-            border-bottom: 3px solid transparent;
-            transition: all 0.2s ease;
+            transition: background-color 0.18s, border-color 0.18s, box-shadow 0.18s;
         }
-        .tab-btn:hover {
-            color: var(--primary-color);
-        }
-        .tab-btn.active {
-            color: var(--primary-color);
-            border-bottom: 3px solid var(--primary-color);
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
+        .tab-nav > .tab-btn { flex-shrink: 0; }
+        .tab-btn .second-line {
             display: block;
-            animation: fadeIn 0.4s ease-in-out;
+            margin-top: 0.12em;
+            font-size: 0.88em;
+            font-weight: 500;
+        }
+        .tab-btn svg {
+            flex: none;
+            width: 1.35em;
+            height: 1.35em;
+            fill: none;
+            stroke: var(--primary-color);
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .tab-btn:hover, .tab-btn[aria-expanded="true"] {
+            color: var(--primary-color);
+            background: #f3f8ff;
+            border-color: #89b4e3;
+        }
+        .tab-btn[aria-pressed="true"], .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 3px 8px rgba(0, 86, 179, 0.18);
+        }
+        .tab-btn[aria-pressed="true"] svg, .tab-btn.active svg { stroke: currentColor; }
+        .tab-btn:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
+        /* --- Topic menu --- */
+        .topic-filter {
+            position: relative;
+            min-width: 0;
+        }
+        #topic-toggle {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            max-width: 14em;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+        }
+        #topic-toggle::after {
+            content: "";
+            flex: none;
+            width: 0.44em;
+            height: 0.44em;
+            margin-top: -0.22em;
+            border: solid currentColor;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            transition: transform 0.18s;
+        }
+        #topic-toggle[aria-expanded="true"]::after {
+            transform: translateY(0.22em) rotate(225deg);
+        }
+        #topic-menu {
+            position: absolute;
+            z-index: 1;
+            right: 0;
+            top: calc(100% + 8px);
+            box-sizing: border-box;
+            width: min(19.5rem, 100vw - 40px);
+            padding: 7px;
+            border: 1px solid #dce4ee;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 12px 36px rgba(21, 53, 92, 0.14), 0 2px 6px rgba(21, 53, 92, 0.06);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        #topic-menu::-webkit-scrollbar { width: 8px; }
+        #topic-menu::-webkit-scrollbar-track { margin: 10px 0; }
+        #topic-menu::-webkit-scrollbar-thumb {
+            background: #b6c6d9;
+            border: 2px solid white;
+            border-radius: 8px;
+        }
+        #topic-menu.above {
+            top: auto;
+            bottom: calc(100% + 8px);
+        }
+        .topic-option {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            width: 100%;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            color: #33455c;
+            background: transparent;
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+            text-align: left;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+        }
+        .topic-count {
+            margin-left: auto;
+            padding: 2px 7px;
+            min-width: 1em;
+            border-radius: 12px;
+            background: #f0f3f7;
+            color: #51647b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+        .topic-option:hover, .topic-option:focus-visible {
+            background: #f3f7fc;
+            color: var(--primary-color);
+        }
+        .topic-option:focus-visible {
+            outline: 2px solid #7cabe1;
+            outline-offset: -2px;
+        }
+        .topic-option[aria-checked="true"] {
+            background: #e9f3ff;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .topic-option[aria-checked="true"] .topic-count {
+            background: var(--primary-color);
+            color: white;
         }
 
         /* --- Publication Item Card --- */
@@ -242,10 +364,35 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        @media (max-width: 54rem) {
+            .tab-btn { min-width: 8em; padding-inline: 0.8em; gap: 0.55em; }
+        }
+        @media (max-width: 46rem) {
+            .tab-nav:not([hidden]) {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                margin: 1.5rem 0;
+            }
+            .tab-btn {
+                min-width: 0;
+                min-height: 3.5em;
+                font-size: clamp(0.8125rem, 4vw, 1rem);
+                padding: 0.65em 0.3em;
+            }
+            #topic-toggle { max-width: none; }
+            .topic-option { min-height: 44px; }
+        }
+        @media (max-width: 30rem) {
+            .tab-btn svg { display: none; }
+            .tab-btn { text-align: center; }
+            #topic-menu { width: calc(100vw - 40px); }
+        }
+
         @media (max-width: 600px) {
+            .container { width: auto; }
             h1 { font-size: 2rem; }
             .nav { justify-content: center; gap: 15px; }
-            .tab-btn { font-size: 1.25rem; }
         }
 
         /* ---  Logo --- */
@@ -272,18 +419,6 @@
                 btn.innerHTML = "Abstract";
             }
         }
-
-        // Function for Switching Publication Tabs
-        function openTab(evt, tabName) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
-
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(button => button.classList.remove('active'));
-
-            document.getElementById(tabName).classList.add('active');
-            evt.currentTarget.classList.add('active');
-        }
     </script>
 </head>
 <body>
@@ -303,14 +438,53 @@
         <h1>Publications</h1>
         <h3>In reverse chronological order. <sup>*</sup> indicates equal contribution.</h3>
 
-        <div class="tab-nav">
-            <button class="tab-btn active" onclick="openTab(event, 'refereed-papers')">Refereed Papers</button>
-            <button class="tab-btn" onclick="openTab(event, 'preprints')">Preprints</button>
+        <div class="tab-nav" role="group" aria-label="Filter publications" hidden>
+            <button type="button" class="tab-btn" data-list="selected" aria-controls="publications">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.5 15 8.6 21.8 9.6 16.9 14.4 18.1 21.1 12 17.9 5.9 21.1 7.1 14.4 2.2 9.6 9 8.6Z"/>
+                </svg>
+                <span>Recent &amp; Selected <span class="second-line">Publications</span></span>
+            </button>
+            <button type="button" class="tab-btn" data-list="full-list" aria-controls="publications">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+                </svg>
+                <span>Full-List <span class="second-line">Publications</span></span>
+            </button>
+            <button type="button" class="tab-btn" data-list="preprints" aria-controls="publications">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7Zm0 0v7h7M8 13h8M8 17h5"/>
+                </svg>
+                Preprints
+            </button>
+            <div class="topic-filter">
+                <button type="button" class="tab-btn" id="topic-toggle" aria-haspopup="menu"
+                        aria-controls="topic-menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                    <span id="topic-label">By Topic</span>
+                </button>
+                <div id="topic-menu" role="menu" aria-label="By Topic" hidden></div>
+            </div>
         </div>
+        <p id="empty-list" role="status" hidden>No publications in this list.</p>
 
-        <div id="refereed-papers" class="tab-content active">
+        <!--
+            编辑论文分类：每篇论文只保留一个 pub-item，在标题上一行修改以下两个属性。
+            data-lists="selected, full-list" 表示同时加入默认精选和完整列表。
+            data-lists="full-list" 表示只加入完整列表，仍可按主题查到。
+            data-lists="preprints" 表示预印本，按主题仍可查到。正式发表后改为 full-list，或 selected, full-list。
+            data-topics="FinTech, Large Language Models" 表示加入两个主题。无主题可留空。
+            多个标签用英文逗号分隔，同一主题请保持拼写和大小写一致。
+            保存并刷新后，By Topic 菜单会自动更新。显示顺序与此文件中的条目顺序一致。
+        -->
+        <div id="publications">
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech, Large Language Models">
                 <h4 class="pub-title">LiveOption: Evaluating LLM Agents in Structured Option Trading with Nonlinear Payoffs</h4>
                 <div class="pub-authors">Haochen Luo, Yifan Li, Binh Minh An, Xiaolong Luo, Zhengzhao Lai, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2026 (Evaluations and Datasets Track).</div>
@@ -326,7 +500,7 @@
                 </div>
             </div>
             
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Machine Unlearning, Optimization, Large Language Models, Privacy">
                 <h4 class="pub-title">DualOptim+: Bridging Shared and Decoupled Optimizer States for Better Machine Unlearning in Large Language Models</h4>
                 <div class="pub-authors">Xuyang Zhong, Qizhang Li, Yiwen Guo, Chen Liu.</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2026.</div>
@@ -341,7 +515,7 @@
                 </div>
             </div>
             
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech, Large Language Models">
                 <h4 class="pub-title">QFinZero: A Unified Financial Toolchain for LLM-Based Trading Agents</h4>
                 <div class="pub-authors">Haochen Luo, LI Yifan, Ho Tin Ko, An Binh Minh, Junjie Xu, Tang Pok Hin, Wang Chak Wong, Gao Yuan, Zhengzhao Lai, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-venue"> Association for Computational Linguistics (ACL) 2026 (System Demonstrations).</div>
@@ -355,7 +529,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech, Large Language Models">
                 <h4 class="pub-title">AlphaBench: Benchmarking Large Language Models in Formulaic Alpha Factor Mining</h4>
                 <div class="pub-authors">Haochen Luo, Ho Tin Ko, Jiandong Chen, David Sun, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-venue">International Conference on Learning Representations (ICLR) 2026.</div>
@@ -371,7 +545,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Adversarial Robustness, Optimization">
                 <h4 class="pub-title">Sparse-PGD: A Unified Framework for Sparse Adversarial Perturbations Generation</h4>
                 <div class="pub-authors">Xuyang Zhong, Chen Liu.</div>
                 <div class="pub-venue">IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 2025.</div>
@@ -385,7 +559,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Machine Unlearning, Optimization, Privacy">
                 <h4 class="pub-title">DualOptim: Enhancing Efficacy and Stability in Machine Unlearning with Dual Optimizers</h4>
                 <div class="pub-authors">Xuyang Zhong, Haochen Luo, Chen Liu.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2025.</div>
@@ -401,7 +575,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Multimodal Learning, Efficient Learning, Generalization">
                 <h4 class="pub-title">Data Selection Matters: Towards Robust Instruction Tuning of Large Multimodal Models</h4>
                 <div class="pub-authors">Xu Yang, Chen Liu, Ying Wei.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2025.</div>
@@ -417,7 +591,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Adversarial Robustness, Efficient Learning">
                 <h4 class="pub-title">Understanding and Improving Fast Adversarial Training against $l_0$ Bounded Perturbations</h4>
                 <div class="pub-authors">Xuyang Zhong, Yixiao Huang, Chen Liu.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2025.</div>
@@ -433,7 +607,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Efficient Learning, Generalization">
                 <h4 class="pub-title">Towards Mitigating Architecture Overfitting in Dataset Distillation</h4>
                 <div class="pub-authors">Xuyang Zhong, Chen Liu.</div>
                 <div class="pub-venue">IEEE Transactions on Neural Networks and Learning Systems 2025.</div>
@@ -447,7 +621,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Generalization">
                 <h4 class="pub-title">On the Impact of Hard Adversarial Instances on Overfitting in Adversarial Training</h4>
                 <div class="pub-authors">Chen Liu, Zhichao Huang, Mathieu Salzmann, Tong Zhang, Sabine Süsstrunk.</div>
                 <div class="pub-venue">Journal of Machine Learning Research (JMLR) 2024</div>
@@ -463,7 +637,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Generalization">
                 <h4 class="pub-title">Mixture of Adversarial LoRAs: Boosting Robust Generalization in Meta-tuning</h4>
                 <div class="pub-authors">Xu Yang, Chen Liu, Ying Wei.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2024.</div>
@@ -479,14 +653,14 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Generative Models">
                 <h4 class="pub-title">Controlling the Fidelity and Diversity of Deep Generative Models via Pseudo Density</h4>
                 <div class="pub-authors">Shuangqi Li, Chen Liu, Tong Zhang, Hieu Le, Sabine Süsstrunk, Mathieu Salzmann.</div>
                 <div class="pub-venue">Transactions on Machine Learning Research (TMLR) 2024.</div>
                 <div class="pub-links">
                     <button class="badge abstract-toggle" onclick="toggleAbstract('abs-BiasDGM', this)">Abstract</button>
                     <a href="../doc/BiasDGM/BiasDGM_PDF.pdf" target="_blank" class="badge pdf">PDF</a>
-                    <a href="../doc/BiasDGM/BiasDGM_Poster.pdf" target="_blank" class="badge poster">Poster</a>
+                    <a href="../doc/BiasDGM/BiasDGM_Poster.png" target="_blank" class="badge poster">Poster</a>
                     <a href="https://github.com/doub7e/pseudo-diversity" target="_blank" class="badge code">Code</a>
                 </div>
                 <div id="abs-BiasDGM" class="abstract-content">
@@ -494,7 +668,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Efficient Learning">
                 <h4 class="pub-title">Towards Efficient Training and Evaluation of Robust Models against $l_0$ Bounded Adversarial Perturbations</h4>
                 <div class="pub-authors">Xuyang Zhong, Yixiao Huang, Chen Liu</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2024.</div>
@@ -510,7 +684,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Efficient Learning, Optimization">
                 <h4 class="pub-title">Fast Adversarial Training with Adaptive Step Size</h4>
                 <div class="pub-authors">Zhichao Huang, Yanbo Fan, Chen Liu, Weizhong Zhang, Yong Zhang, Mathieu Salzmann, Sabine Süsstrunk, Jue Wang</div>
                 <div class="pub-venue">IEEE Transactions on Image Processing 2023.</div>
@@ -524,14 +698,14 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Efficient Learning">
                 <h4 class="pub-title">Towards Stable and Efficient Adversarial Training against $l_1$ Bounded Adversarial Attacks</h4>
                 <div class="pub-authors">Yulun Jiang<sup>*</sup>, Chen Liu<sup>*</sup>, Zhichao Huang, Mathieu Salzmann, Sabine Süsstrunk</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2023</div>
                 <div class="pub-links">
                     <button class="badge abstract-toggle" onclick="toggleAbstract('abs-FastAdvL1', this)">Abstract</button>
                     <a href="../doc/FastAdvL1/FastAdvL1_PDF.pdf" target="_blank" class="badge pdf">PDF</a>
-                    <a href="../doc/FastAdvL1/FastAdvL1_Poster" target="_blank" class="badge poster">Poster</a>
+                    <a href="../doc/FastAdvL1/FastAdvL1_Poster.pdf" target="_blank" class="badge poster">Poster</a>
                     <a href="../doc/FastAdvL1/FastAdvL1_Slides.pdf" target="_blank" class="badge slides">Slides</a>
                     <a href="https://github.com/IVRL/FastAdvL1" target="_blank" class="badge code">Code</a>
                 </div>
@@ -540,7 +714,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Efficient Learning">
                 <h4 class="pub-title">Robust Binary Models by Pruning Randomly-initialized Networks</h4>
                 <div class="pub-authors">Chen Liu<sup>*</sup>, Ziqi Zhao<sup>*</sup>, Sabine Süsstrunk, Mathieu Salzmann.</div>
                 <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS) 2022</div>
@@ -556,7 +730,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness">
                 <h4 class="pub-title">Training Provably Robust Models by Polyhedral Envelope Regularization</h4>
                 <div class="pub-authors">Chen Liu, Mathieu Salzmann, Sabine Süsstrunk.</div>
                 <div class="pub-venue">IEEE Transactions on Neural Networks and Learning Systems 2021.</div>
@@ -571,7 +745,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Optimization">
                 <h4 class="pub-title">On the Loss Landscape of Adversarial Training: Identifying Challenges and How to Overcome Them</h4>
                 <div class="pub-authors">Chen Liu, Mathieu Salzmann, Tao Lin, Ryota Tomioka, Sabine Süsstrunk.</div>
                 <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS) 2020.</div>
@@ -587,7 +761,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Optimization">
                 <h4 class="pub-title">On Certifying Non-uniform Bounds against Adversarial Attacks</h4>
                 <div class="pub-authors">Chen Liu, Ryota Tomioka, Volkan Cevher.</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2019.</div>
@@ -603,7 +777,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Generative Models, Optimization">
                 <h4 class="pub-title">Finding Mixed Nash Equilibria of Generative Adversarial Networks</h4>
                 <div class="pub-authors">Ya-Ping Hsieh, Chen Liu, Volkan Cevher.</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2019.</div>
@@ -618,7 +792,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="full-list" data-topics="Medical Imaging">
                 <h4 class="pub-title">Consistent 3D Rendering in Medical Imaging</h4>
                 <div class="pub-authors">Chen Liu, Shun Miao, Kaloian Petkov, Sandra Sudarsky, Daphne Yu, Tommaso Mansi.</div>
                 <div class="pub-venue">European Patent No. 18160956.1</div>
@@ -631,10 +805,8 @@
                     For three-dimensional rendering, a machine-learnt model is trained to generate representation vectors for rendered images formed with different rendering parameter settings. The distances between representation vectors of the images to a reference are used to select the rendered image and corresponding rendering parameters that provides a consistency with the reference. In an additional or different embodiment, optimized pseudorandom sequences are used for physically-based rendering. The random number generator seed is selected to improve the convergence speed of the renderer and to provide higher quality images, such as providing images more rapidly for training compared to using non-optimized seed selection.
                 </div>
             </div>
-        </div>
 
-        <div id="preprints" class="tab-content">
-            <div class="pub-item">
+            <div class="pub-item" data-lists="preprints" data-topics="Large Language Models, Privacy, Efficient Learning, Optimization">
                 <h4 class="pub-title">CommuteProp: Decoupled Training for Communication Bound Split LLM Fine-Tuning</h4>
                 <div class="pub-authors">Ding Chen, Haochen Luo, Chen Liu.</div>
                 <div class="pub-links">
@@ -645,7 +817,7 @@
                     Split learning has emerged as a promising paradigm for privacy-preserving LLM fine-tuning, yet its practical deployment is severely hindered by the sequential communication-computation bottleneck. In conventional synchronous pipelines, clients remain idle while waiting for server-side gradients, resulting in substantial training inefficiency. We propose CommuteProp, an asynchronous split-learning algorithm that decouples the training process into two concurrent phases: a cross-block forward-backward pass and an in-block weight update. By overlapping computation with communication, CommuteProp reduces the marginal cycle time from a sum of all stage latencies to the dominant computational bottleneck. We provide a rigorous asynchronous error and convergence analysis. Moreover, we derive an NS preconditioner method based on our analysis to further mitigate staleness-induced noise. Comprehensive experiments indicate that our algorithm achieves substantial throughput gains while maintaining accuracy comparable to synchronous methods; furthermore, it functions as a plug-and-play module that not only accommodates but actively enhances existing privacy enhancement methods.
                 </div>
             </div>
-            <div class="pub-item">
+            <div class="pub-item" data-lists="preprints" data-topics="Privacy, Machine Unlearning">
                 <h4 class="pub-title">A Full-Pipeline Framework for Evaluating Membership Inference Attacks in Machine Learning</h4>
                 <div class="pub-authors">Ding Chen<sup>*</sup>, Xinwen Cheng<sup>*</sup>, Xuyang Zhong<sup>*</sup>, Xinping Chen, Xiaolin Huang, Chen Liu.</div>
                 <div class="pub-links">
@@ -656,7 +828,7 @@
                     While Membership Inference Attacks (MIAs) are the prevailing method for identifying training data, their application has expanded into privacy auditing and machine unlearning. Nevertheless, the field lacks a systematic framework for evaluating how different contexts affect MIA efficacy. Without such a characterization, practitioners risk deploying algorithms that perform well on benchmarks but become statistically irrelevant when faced with the nuances of specific, real-world datasets. To bridge this gap and provide actionable insights, we introduce a comprehensive evaluation framework that systematically characterizes privacy risks across the entire machine learning pipeline, spanning data, architectures, algorithms, and post-training modules. Designed to inherently capture diverse operational contexts, our framework rigorously evaluates state-of-the-art MIAs across a broad spectrum of training configurations. To account for varying misclassification costs in real-world deployments, we employ three complementary metrics: Balanced Accuracy for symmetric costs, alongside TPR at low FPR (or TNR at low FNR) for asymmetric scenarios where false alarms or missed detections are strictly penalized. Furthermore, recognizing that existing MIAs assume divergent adversary capabilities, we formalize two standardized threat models and adapt these attacks into corresponding variants to ensure an equitable benchmark. Extensive empirical evaluations demonstrate that the efficacy of specific MIA methodologies is highly sensitive to the assumed threat models and chosen evaluation metrics. Ultimately, we distill these findings into actionable guidelines and provide a ready-to-use auditing toolkit, empowering practitioners to conduct better privacy assessments.
                 </div>
             </div>
-            <div class="pub-item">
+            <div class="pub-item" data-lists="preprints" data-topics="Adversarial Robustness, Multimodal Learning">
                 <h4 class="pub-title">PDA: Text-Augmented Defense Framework for Robust Vision-Language Models against Adversarial Image Attacks</h4>
                 <div class="pub-authors">Jingning Xu, Haochen Luo, Chen Liu.</div>
                 <div class="pub-links">
@@ -667,7 +839,7 @@
                     Vision-language models (VLMs) are vulnerable to adversarial image perturbations. Existing works based on adversarial training against task-specific adversarial examples are computationally expensive and often fail to generalize to unseen attack types. To address these limitations, we introduce Paraphrase-Decomposition-Aggregation (PDA), a training-free defense framework that leverages text augmentation to enhance VLM robustness under diverse adversarial image attacks. PDA performs prompt paraphrasing, question decomposition, and consistency aggregation entirely at test time, thus requiring no modification on the underlying models. To balance robustness and efficiency, we instantiate PDA as invariants that reduce the inference cost while retaining most of its robustness gains. Experiments on multiple VLM architectures and benchmarks for visual question answering, classification, and captioning show that PDA achieves consistent robustness gains against various adversarial perturbations while maintaining competitive clean accuracy, establishing a generic, strong and practical defense framework for VLMs during inference.
                 </div>
             </div>
-            <div class="pub-item">
+            <div class="pub-item" data-lists="preprints" data-topics="FinTech, Large Language Models">
                 <h4 class="pub-title">From Natural Language to Executable Option Strategies via Large Language Models</h4>
                 <div class="pub-authors">Haochen Luo, Zhengzhao Lai, Junjie Xu, Yifan Li, Tang Pok Hin, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-links">
@@ -678,7 +850,7 @@
                     Large Language Models (LLMs) excel at general code generation, yet translating natural-language trading intents into correct option strategies remains challenging. Real-world option design requires reasoning over massive, multi-dimensional option chain data with strict constraints, which often overwhelms direct generation methods. We introduce the Option Query Language (OQL), a domain-specific intermediate representation that abstracts option markets into high-level primitives under grammatical rules, enabling LLMs to function as reliable semantic parsers rather than free-form programmers. OQL queries are then validated and executed deterministically by an engine to instantiate executable strategies. We also present a new dataset for this task and demonstrate that our neuro-symbolic pipeline significantly improves execution accuracy and logical consistency over direct baselines.
                 </div>
             </div>
-            <div class="pub-item">
+            <div class="pub-item" data-lists="preprints" data-topics="FinTech, Large Language Models, Optimization">
                 <h4 class="pub-title">EFS: Evolutionary Factor Searching for Sparse Portfolio Optimization Using Large Language Models</h4>
                 <div class="pub-authors">Haochen Luo, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-links">
@@ -690,7 +862,7 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="preprints" data-topics="Privacy, Optimization">
                 <h4 class="pub-title">Hidden State Differential Private Mini-Batch Block Coordinate Descent for Multi-convexity Optimization</h4>
                 <div class="pub-authors">Ding Chen, Chen Liu.</div>
                 <div class="pub-links">
@@ -702,12 +874,12 @@
                 </div>
             </div>
 
-            <div class="pub-item">
+            <div class="pub-item" data-lists="preprints" data-topics="Privacy, Generative Models">
                 <h4 class="pub-title">Gradient Inversion Transcript: Leveraging Robust Generative Priors to Reconstruct Training Data from Gradient Leakage</h4>
                 <div class="pub-authors">Xinping Chen, Chen Liu.</div>
                 <div class="pub-links">
                     <button class="badge abstract-toggle" onclick="toggleAbstract('abs-GIT', this)">Abstract</button>
-                    <a href="../doc/GIT/GIT_PDF.pdf" target="_blank" class="badge pdf">PDF</a>
+                    <a href="../doc/GIT/GIT.pdf" target="_blank" class="badge pdf">PDF</a>
                 </div>
                 <div id="abs-GIT" class="abstract-content">
                     We propose Gradient Inversion Transcript (GIT), a novel generative approach for reconstructing training data from leaked gradients. GIT employs a generative attack model, whose architecture is tailored to align with the structure of the leaked model based on theoretical analysis. Once trained offline, GIT can be deployed efficiently and only relies on the leaked gradients to reconstruct the input data, rendering it applicable under various distributed learning environments. When used as a prior for other iterative optimization-based methods, GIT not only accelerates convergence but also enhances the overall reconstruction quality. GIT consistently outperforms existing methods across multiple datasets and demonstrates strong robustness under challenging conditions, including inaccurate gradients, data distribution shifts and discrepancies in model parameters.
@@ -716,5 +888,133 @@
         </div>
 
     </div>
+
+    <script>
+        const filters = document.querySelector('.tab-nav');
+        const listButtons = filters.querySelectorAll('button[data-list]');
+        const topicFilter = filters.querySelector('.topic-filter');
+        const topicToggle = document.getElementById('topic-toggle');
+        const topicMenu = document.getElementById('topic-menu');
+        const topicLabel = document.getElementById('topic-label');
+        const emptyList = document.getElementById('empty-list');
+
+        function parseTags(value = '') {
+            return value.split(',').map(tag => tag.trim()).filter(Boolean);
+        }
+
+        const publications = Array.from(document.querySelectorAll('#publications .pub-item'), item => ({
+            item,
+            lists: parseTags(item.dataset.lists ?? 'full-list'),
+            topics: parseTags(item.dataset.topics)
+        }));
+
+        const topics = [...new Set(publications.flatMap(paper => paper.topics))];
+        topics.sort((a, b) => a.localeCompare(b, 'en'));
+        const topicButtons = topics.map(topic => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'topic-option';
+            button.setAttribute('role', 'menuitemradio');
+            button.tabIndex = -1;
+            button.value = topic;
+            button.textContent = topic;
+
+            const count = document.createElement('span');
+            count.className = 'topic-count';
+            const total = publications.filter(paper => paper.topics.includes(topic)).length;
+            count.textContent = total;
+            count.setAttribute('aria-hidden', 'true');
+            button.setAttribute('aria-description', total === 1 ? '1 publication' : total + ' publications');
+            button.append(count);
+            button.addEventListener('click', () => {
+                showPublications(null, topic);
+                closeMenu(true);
+            });
+            topicMenu.append(button);
+            return button;
+        });
+        topicFilter.hidden = !topics.length;
+
+        function showPublications(list, topic = '') {
+            listButtons.forEach(button => {
+                button.setAttribute('aria-pressed', button.dataset.list === list);
+            });
+            topicButtons.forEach(button => {
+                button.setAttribute('aria-checked', button.value === topic);
+            });
+            topicToggle.classList.toggle('active', !!topic);
+            topicLabel.textContent = topic || 'By Topic';
+
+            let count = 0;
+            for (const paper of publications) {
+                const matches = list ? paper.lists.includes(list) : paper.topics.includes(topic);
+                paper.item.hidden = !matches;
+                if (matches) count++;
+            }
+            emptyList.hidden = count > 0;
+        }
+
+        function positionMenu() {
+            if (topicMenu.hidden) return;
+            const rect = topicToggle.getBoundingClientRect();
+            const below = window.innerHeight - rect.bottom;
+            const above = below < 260 && rect.top > below;
+            topicMenu.classList.toggle('above', above);
+            topicMenu.style.maxHeight = Math.max(100, (above ? rect.top : below) - 20) + 'px';
+        }
+
+        function openMenu(fromEnd = false) {
+            topicMenu.hidden = false;
+            topicToggle.setAttribute('aria-expanded', 'true');
+            positionMenu();
+            const checked = topicMenu.querySelector('[aria-checked="true"]');
+            const fallback = topicButtons[fromEnd ? topicButtons.length - 1 : 0];
+            (checked || fallback).focus();
+        }
+
+        function closeMenu(returnFocus = false) {
+            topicMenu.hidden = true;
+            topicToggle.setAttribute('aria-expanded', 'false');
+            if (returnFocus) topicToggle.focus({ preventScroll: true });
+        }
+
+        topicToggle.addEventListener('click', () => {
+            if (topicMenu.hidden) openMenu();
+            else closeMenu(true);
+        });
+        topicToggle.addEventListener('keydown', event => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                openMenu(event.key === 'ArrowUp');
+            }
+        });
+        topicMenu.addEventListener('keydown', event => {
+            const index = topicButtons.indexOf(document.activeElement);
+            const size = topicButtons.length;
+            let next;
+            switch (event.key) {
+                case 'ArrowDown': next = (index + 1) % size; break;
+                case 'ArrowUp': next = (index + size - 1) % size; break;
+                case 'Home': next = 0; break;
+                case 'End': next = size - 1; break;
+                case 'Escape': closeMenu(true); return;
+                case 'Tab': closeMenu(true); return;
+                default: return;
+            }
+            event.preventDefault();
+            topicButtons[next].focus();
+        });
+        function dismissOutside(event) {
+            if (!topicMenu.hidden && !topicFilter.contains(event.target)) closeMenu();
+        }
+        document.addEventListener('click', dismissOutside);
+        document.addEventListener('focusin', dismissOutside);
+        window.addEventListener('resize', positionMenu);
+        listButtons.forEach(button => {
+            button.addEventListener('click', () => showPublications(button.dataset.list));
+        });
+        showPublications('selected');
+        filters.hidden = false;
+    </script>
 </body>
 </html>
