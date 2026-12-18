@@ -449,7 +449,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
                 </svg>
-                <span>Full-List <span class="second-line">Publications</span></span>
+                <span>All Refereed <span class="second-line">Publications</span></span>
             </button>
             <button type="button" class="tab-btn" data-list="preprints" aria-controls="publications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -484,7 +484,31 @@
         -->
         <div id="publications">
 
-            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech, Large Language Models">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech">
+                <h4 class="pub-title">Arbitrage-Free Implied Volatility Surface Reconstruction via Additive Martingales</h4>
+                <div class="pub-authors">Haochen Luo, Sifan Lin, Xiaolong Luo, An Binh Minh, Yuan Zhang, Chen Liu.</div>
+                <div class="pub-venue">International Conference on Learning Representations (ICLR) 2027.</div>
+                <div class="pub-links">
+                    <button class="badge abstract-toggle" onclick="toggleAbstract('abs-ADDMART', this)">Abstract</button>
+                </div>
+                <div id="abs-ADDMART" class="abstract-content">
+                    This work focuses on reconstructing a continuous implied volatility (IV) surface from a small number of option quotes, a fundamental task for option pricing and risk management. We propose Additive Martingale (ADDMART), a few-shot IV surface reconstruction framework that satisfies static no-arbitrage conditions by construction. Rather than predicting IVs directly, ADDMART maps sparse quotes to non-negative increment densities of an exponential additive martingale, from which valid risk-neutral marginals and IVs are recovered. By incorporating the no-arbitrage structure directly into its architecture, rather than enforcing it through regularization in the learning objective, ADDMART produces IV surfaces that satisfy static no-arbitrage conditions throughout the domain. Extensive experiments on ten real-option datasets demonstrate that ADDMART achieves competitive reconstruction accuracy with no material static arbitrage violations, while directly enabling the estimation of VaR, CVaR, and crash probabilities.
+                </div>
+            </div>
+
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Efficient Learning, Large Language Models">
+                <h4 class="pub-title">Computationally Efficient Gradient Proxies for Large Reasoning Models</h4>
+                <div class="pub-authors">Jingning Xu, Kaize Wang, Chen Liu.</div>
+                <div class="pub-venue">International Conference on Learning Representations (ICLR) 2027.</div>
+                <div class="pub-links">
+                    <button class="badge abstract-toggle" onclick="toggleAbstract('abs-GP', this)">Abstract</button>
+                </div>
+                <div id="abs-GP" class="abstract-content">
+                    Gradient-based optimization supports applications throughout the development and deployment of large reasoning models (LRMs), but repeatedly obtaining gradients through explicit reasoning traces can be expensive. Inspired by recent advances in efficient reasoning, we introduce computationally efficient gradient proxies using shorter reasoning traces to obtain useful optimization guidance for the original model. We instantiate three proxies by omitting explicit reasoning, reasoning in continuous latent space, or combining these two approaches. We assess the quality and cost of these gradient proxies and evaluate their performance in four representative downstream tasks across stages of model development and deployment, including data preparation, training, task adaptation, and inference. Extensive experiments demonstrate improved performance with lower computational cost in various tasks, supporting the generality of gradient proxies across these distinct optimization problems. 
+                </div>
+            </div>
+
+            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech, AI Agents, Benchmark">
                 <h4 class="pub-title">LiveOption: Evaluating LLM Agents in Structured Option Trading with Nonlinear Payoffs</h4>
                 <div class="pub-authors">Haochen Luo, Yifan Li, Binh Minh An, Xiaolong Luo, Zhengzhao Lai, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2026 (Evaluations and Datasets Track).</div>
@@ -515,7 +539,7 @@
                 </div>
             </div>
             
-            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech, Large Language Models">
+            <div class="pub-item" data-lists="full-list" data-topics="FinTech, AI Agents">
                 <h4 class="pub-title">QFinZero: A Unified Financial Toolchain for LLM-Based Trading Agents</h4>
                 <div class="pub-authors">Haochen Luo, LI Yifan, Ho Tin Ko, An Binh Minh, Junjie Xu, Tang Pok Hin, Wang Chak Wong, Gao Yuan, Zhengzhao Lai, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-venue"> Association for Computational Linguistics (ACL) 2026 (System Demonstrations).</div>
@@ -529,7 +553,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="selected, full-list" data-topics="FinTech, Large Language Models">
+            <div class="pub-item" data-lists="full-list" data-topics="FinTech, Large Language Models, Benchmark">
                 <h4 class="pub-title">AlphaBench: Benchmarking Large Language Models in Formulaic Alpha Factor Mining</h4>
                 <div class="pub-authors">Haochen Luo, Ho Tin Ko, Jiandong Chen, David Sun, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-venue">International Conference on Learning Representations (ICLR) 2026.</div>
@@ -575,7 +599,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="selected, full-list" data-topics="Multimodal Learning, Efficient Learning, Generalization">
+            <div class="pub-item" data-lists="full-list" data-topics="Large Language Models, Efficient Learning, Generalization">
                 <h4 class="pub-title">Data Selection Matters: Towards Robust Instruction Tuning of Large Multimodal Models</h4>
                 <div class="pub-authors">Xu Yang, Chen Liu, Ying Wei.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2025.</div>
@@ -591,7 +615,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="selected, full-list" data-topics="Adversarial Robustness, Efficient Learning">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Efficient Learning">
                 <h4 class="pub-title">Understanding and Improving Fast Adversarial Training against $l_0$ Bounded Perturbations</h4>
                 <div class="pub-authors">Xuyang Zhong, Yixiao Huang, Chen Liu.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2025.</div>
@@ -607,7 +631,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="selected, full-list" data-topics="Efficient Learning, Generalization">
+            <div class="pub-item" data-lists="full-list" data-topics="Efficient Learning, Generalization">
                 <h4 class="pub-title">Towards Mitigating Architecture Overfitting in Dataset Distillation</h4>
                 <div class="pub-authors">Xuyang Zhong, Chen Liu.</div>
                 <div class="pub-venue">IEEE Transactions on Neural Networks and Learning Systems 2025.</div>
@@ -621,7 +645,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Generalization">
+            <div class="pub-item" data-lists="selected, full-list" data-topics="Adversarial Robustness, Generalization, Optimization">
                 <h4 class="pub-title">On the Impact of Hard Adversarial Instances on Overfitting in Adversarial Training</h4>
                 <div class="pub-authors">Chen Liu, Zhichao Huang, Mathieu Salzmann, Tong Zhang, Sabine Süsstrunk.</div>
                 <div class="pub-venue">Journal of Machine Learning Research (JMLR) 2024</div>
@@ -637,7 +661,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Generalization">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Generalization, Efficient Learning">
                 <h4 class="pub-title">Mixture of Adversarial LoRAs: Boosting Robust Generalization in Meta-tuning</h4>
                 <div class="pub-authors">Xu Yang, Chen Liu, Ying Wei.</div>
                 <div class="pub-venue">Neural Information Processing Systems (NeurIPS) 2024.</div>
@@ -653,7 +677,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Generative Models">
+            <div class="pub-item" data-lists="full-list" data-topics="">
                 <h4 class="pub-title">Controlling the Fidelity and Diversity of Deep Generative Models via Pseudo Density</h4>
                 <div class="pub-authors">Shuangqi Li, Chen Liu, Tong Zhang, Hieu Le, Sabine Süsstrunk, Mathieu Salzmann.</div>
                 <div class="pub-venue">Transactions on Machine Learning Research (TMLR) 2024.</div>
@@ -698,7 +722,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Efficient Learning">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Efficient Learning, Optimization">
                 <h4 class="pub-title">Towards Stable and Efficient Adversarial Training against $l_1$ Bounded Adversarial Attacks</h4>
                 <div class="pub-authors">Yulun Jiang<sup>*</sup>, Chen Liu<sup>*</sup>, Zhichao Huang, Mathieu Salzmann, Sabine Süsstrunk</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2023</div>
@@ -730,7 +754,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Model Verification, Optimization">
                 <h4 class="pub-title">Training Provably Robust Models by Polyhedral Envelope Regularization</h4>
                 <div class="pub-authors">Chen Liu, Mathieu Salzmann, Sabine Süsstrunk.</div>
                 <div class="pub-venue">IEEE Transactions on Neural Networks and Learning Systems 2021.</div>
@@ -761,7 +785,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Optimization">
+            <div class="pub-item" data-lists="full-list" data-topics="Adversarial Robustness, Optimization, Model Verification">
                 <h4 class="pub-title">On Certifying Non-uniform Bounds against Adversarial Attacks</h4>
                 <div class="pub-authors">Chen Liu, Ryota Tomioka, Volkan Cevher.</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2019.</div>
@@ -777,7 +801,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Generative Models, Optimization">
+            <div class="pub-item" data-lists="full-list" data-topics="Optimization">
                 <h4 class="pub-title">Finding Mixed Nash Equilibria of Generative Adversarial Networks</h4>
                 <div class="pub-authors">Ya-Ping Hsieh, Chen Liu, Volkan Cevher.</div>
                 <div class="pub-venue">International Conference on Machine Learning (ICML) 2019.</div>
@@ -792,7 +816,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="full-list" data-topics="Medical Imaging">
+            <div class="pub-item" data-lists="full-list" data-topics="">
                 <h4 class="pub-title">Consistent 3D Rendering in Medical Imaging</h4>
                 <div class="pub-authors">Chen Liu, Shun Miao, Kaloian Petkov, Sandra Sudarsky, Daphne Yu, Tommaso Mansi.</div>
                 <div class="pub-venue">European Patent No. 18160956.1</div>
@@ -806,7 +830,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="preprints" data-topics="Large Language Models, Privacy, Efficient Learning, Optimization">
+            <div class="pub-item" data-lists="preprints" data-topics="Large Language Models, Efficient Learning, Optimization">
                 <h4 class="pub-title">CommuteProp: Decoupled Training for Communication Bound Split LLM Fine-Tuning</h4>
                 <div class="pub-authors">Ding Chen, Haochen Luo, Chen Liu.</div>
                 <div class="pub-links">
@@ -828,7 +852,7 @@
                     While Membership Inference Attacks (MIAs) are the prevailing method for identifying training data, their application has expanded into privacy auditing and machine unlearning. Nevertheless, the field lacks a systematic framework for evaluating how different contexts affect MIA efficacy. Without such a characterization, practitioners risk deploying algorithms that perform well on benchmarks but become statistically irrelevant when faced with the nuances of specific, real-world datasets. To bridge this gap and provide actionable insights, we introduce a comprehensive evaluation framework that systematically characterizes privacy risks across the entire machine learning pipeline, spanning data, architectures, algorithms, and post-training modules. Designed to inherently capture diverse operational contexts, our framework rigorously evaluates state-of-the-art MIAs across a broad spectrum of training configurations. To account for varying misclassification costs in real-world deployments, we employ three complementary metrics: Balanced Accuracy for symmetric costs, alongside TPR at low FPR (or TNR at low FNR) for asymmetric scenarios where false alarms or missed detections are strictly penalized. Furthermore, recognizing that existing MIAs assume divergent adversary capabilities, we formalize two standardized threat models and adapt these attacks into corresponding variants to ensure an equitable benchmark. Extensive empirical evaluations demonstrate that the efficacy of specific MIA methodologies is highly sensitive to the assumed threat models and chosen evaluation metrics. Ultimately, we distill these findings into actionable guidelines and provide a ready-to-use auditing toolkit, empowering practitioners to conduct better privacy assessments.
                 </div>
             </div>
-            <div class="pub-item" data-lists="preprints" data-topics="Adversarial Robustness, Multimodal Learning">
+            <div class="pub-item" data-lists="preprints" data-topics="Adversarial Robustness, Large Language Models">
                 <h4 class="pub-title">PDA: Text-Augmented Defense Framework for Robust Vision-Language Models against Adversarial Image Attacks</h4>
                 <div class="pub-authors">Jingning Xu, Haochen Luo, Chen Liu.</div>
                 <div class="pub-links">
@@ -839,7 +863,7 @@
                     Vision-language models (VLMs) are vulnerable to adversarial image perturbations. Existing works based on adversarial training against task-specific adversarial examples are computationally expensive and often fail to generalize to unseen attack types. To address these limitations, we introduce Paraphrase-Decomposition-Aggregation (PDA), a training-free defense framework that leverages text augmentation to enhance VLM robustness under diverse adversarial image attacks. PDA performs prompt paraphrasing, question decomposition, and consistency aggregation entirely at test time, thus requiring no modification on the underlying models. To balance robustness and efficiency, we instantiate PDA as invariants that reduce the inference cost while retaining most of its robustness gains. Experiments on multiple VLM architectures and benchmarks for visual question answering, classification, and captioning show that PDA achieves consistent robustness gains against various adversarial perturbations while maintaining competitive clean accuracy, establishing a generic, strong and practical defense framework for VLMs during inference.
                 </div>
             </div>
-            <div class="pub-item" data-lists="preprints" data-topics="FinTech, Large Language Models">
+            <div class="pub-item" data-lists="preprints" data-topics="FinTech, AI Agents">
                 <h4 class="pub-title">From Natural Language to Executable Option Strategies via Large Language Models</h4>
                 <div class="pub-authors">Haochen Luo, Zhengzhao Lai, Junjie Xu, Yifan Li, Tang Pok Hin, Yuan Zhang, Chen Liu.</div>
                 <div class="pub-links">
@@ -874,7 +898,7 @@
                 </div>
             </div>
 
-            <div class="pub-item" data-lists="preprints" data-topics="Privacy, Generative Models">
+            <div class="pub-item" data-lists="preprints" data-topics="Privacy">
                 <h4 class="pub-title">Gradient Inversion Transcript: Leveraging Robust Generative Priors to Reconstruct Training Data from Gradient Leakage</h4>
                 <div class="pub-authors">Xinping Chen, Chen Liu.</div>
                 <div class="pub-links">
