@@ -480,7 +480,8 @@
             data-lists="preprints" 表示预印本，按主题仍可查到。正式发表后改为 full-list，或 selected, full-list。
             data-topics="FinTech, Large Language Models" 表示加入两个主题。无主题可留空。
             多个标签用英文逗号分隔，同一主题请保持拼写和大小写一致。
-            保存并刷新后，By Topic 菜单会自动更新。显示顺序与此文件中的条目顺序一致。
+            保存并刷新后，By Topic 按论文数量从多到少排列，数量相同时按主题名称的字母顺序排列。
+            论文仍按本文件中的条目顺序展示。
         -->
         <div id="publications">
 
@@ -932,9 +933,16 @@
             topics: parseTags(item.dataset.topics)
         }));
 
-        const topics = [...new Set(publications.flatMap(paper => paper.topics))];
-        topics.sort((a, b) => a.localeCompare(b, 'en'));
-        const topicButtons = topics.map(topic => {
+        const topicCounts = new Map();
+        for (const paper of publications) {
+            for (const topic of new Set(paper.topics)) {
+                topicCounts.set(topic, (topicCounts.get(topic) ?? 0) + 1);
+            }
+        }
+        const topics = [...topicCounts].sort(([a, countA], [b, countB]) =>
+            countB - countA || a.localeCompare(b, 'en')
+        );
+        const topicButtons = topics.map(([topic, total]) => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'topic-option';
@@ -945,7 +953,6 @@
 
             const count = document.createElement('span');
             count.className = 'topic-count';
-            const total = publications.filter(paper => paper.topics.includes(topic)).length;
             count.textContent = total;
             count.setAttribute('aria-hidden', 'true');
             button.setAttribute('aria-description', total === 1 ? '1 publication' : total + ' publications');
